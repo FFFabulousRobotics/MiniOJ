@@ -79,7 +79,7 @@ def construct_stage_feedback(*stages: StageResult) -> list[tuple[str, str]]:
         for index, command in enumerate(result.commands):
             if result.stage.cased:
                 passed = command.returncode == 0 and command.output_matches is True
-                verdict = "Passed" if passed else "Failed"
+                verdict = "Passed :white_check_mark:" if passed else "Failed :x:"
                 body += f"#### Case {index} - {verdict}\n\n"
             body += construct_result_feedback(command)
         sections.append((result.stage.name, body))
